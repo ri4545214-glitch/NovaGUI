@@ -15,7 +15,7 @@ public final class NovaGuiClient implements ClientModInitializer {
     public static final String MOD_ID = "novagui";
     private static KeyMapping openGui;
     private static boolean fullbrightApplied;
-    private static int previousGamma = 50;
+    private static double previousGamma = 50.0;
     private static boolean sprintSetByNova;
 
     @Override
@@ -78,7 +78,7 @@ public final class NovaGuiClient implements ClientModInitializer {
 
         if (NovaConfig.fullbright && !fullbrightApplied) {
             previousGamma = client.options.gamma().get();
-            client.options.gamma().set(100);
+            client.options.gamma().set(100.0);
             fullbrightApplied = true;
         } else if (!NovaConfig.fullbright && fullbrightApplied) {
             client.options.gamma().set(previousGamma);
