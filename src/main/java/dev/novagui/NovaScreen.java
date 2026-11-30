@@ -10,7 +10,7 @@ import org.lwjgl.glfw.GLFW;
 import java.awt.Color;
 
 public final class NovaScreen extends Screen {
-    private enum Tab { MODULES, COMBAT, APPEARANCE, SETTINGS, CONFIG }
+    private enum Tab { MODULES, COMBAT, EXTRAS, APPEARANCE, SETTINGS, CONFIG }
     private Tab tab = Tab.MODULES;
     private long openedAt = System.currentTimeMillis();
     private boolean dragging;
@@ -43,6 +43,7 @@ public final class NovaScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         g.fill(0, 0, width, height, 0x99060A12);
+        if (NovaConfig.particles) drawAmbientParticles(g);
 
         float progress = NovaConfig.animations
                 ? Math.min(1f, (System.currentTimeMillis() - openedAt) / (180f / NovaConfig.animationSpeed))
@@ -67,6 +68,7 @@ public final class NovaScreen extends Screen {
         switch (tab) {
             case MODULES -> drawModules(g, x, y, mouseX, mouseY);
             case COMBAT -> drawCombat(g, x, y, mouseX, mouseY);
+            case EXTRAS -> drawExtras(g, x, y);
             case APPEARANCE -> drawAppearance(g, x, y, mouseX, mouseY);
             case SETTINGS -> drawSettings(g, x, y, mouseX, mouseY);
             case CONFIG -> drawConfig(g, x, y, mouseX, mouseY);
@@ -80,6 +82,7 @@ public final class NovaScreen extends Screen {
         return switch (tab) {
             case MODULES -> "Modules";
             case COMBAT -> "Combat";
+            case EXTRAS -> "Extra modules";
             case APPEARANCE -> "Appearance";
             case SETTINGS -> "Settings";
             case CONFIG -> "Configuration";
@@ -87,7 +90,7 @@ public final class NovaScreen extends Screen {
     }
 
     private void drawNav(GuiGraphics g, int x, int y, int mx, int my) {
-        String[] names = {"Modules", "Combat", "Appearance", "Settings", "Config"};
+        String[] names = {"Modules", "Combat", "Extras", "Appearance", "Settings", "Config"};
         Tab[] tabs = Tab.values();
         for (int i = 0; i < names.length; i++) {
             int yy = y + 65 + i * 31;
@@ -100,6 +103,36 @@ public final class NovaScreen extends Screen {
         }
         g.fill(x + 15, y + 285, x + 127, y + 286, 0xFF303A4B);
         g.drawString(font, "NovaGUI  v1.0.0", x + 18, y + 297, MUTED, false);
+    }
+
+
+    private void drawAmbientParticles(GuiGraphics g) {
+        long t = System.currentTimeMillis();
+        for (int i = 0; i < 24; i++) {
+            int px = (int)((i * 97L + (t / 45L) * (1 + i % 3)) % Math.max(1, width));
+            int py = (int)((i * 53L + (t / 70L) * (1 + i % 2)) % Math.max(1, height));
+            int alpha = 35 + (int)(25 * (0.5 + 0.5 * Math.sin(t / 500.0 + i)));
+            g.fill(px, py, px + 2, py + 2, (alpha << 24) | (accent() & 0x00FFFFFF));
+        }
+    }
+
+    private void drawExtras(GuiGraphics g, int x, int y) {
+        g.drawString(font, "VISUAL & QUALITY-OF-LIFE MODULES", x + 164, y + 49, MUTED, false);
+        String[] names = {"Direction HUD", "World clock", "Armor status", "Effect count", "Target info",
+                "Keystrokes", "World info", "Motion readout", "Extra coordinates", "Animated watermark"};
+        boolean[] values = {NovaConfig.extraDirection, NovaConfig.extraClock, NovaConfig.extraArmor,
+                NovaConfig.extraEffects, NovaConfig.extraTarget, NovaConfig.extraKeys, NovaConfig.extraWorld,
+                NovaConfig.extraSpeed, NovaConfig.extraCoords, NovaConfig.extraWatermark};
+        for (int i = 0; i < names.length; i++) {
+            int col = i / 5, row = i % 5;
+            int bx = x + 164 + col * 164, by = y + 66 + row * 43;
+            g.fill(bx, by, bx + 154, by + 35, PANEL);
+            g.drawString(font, names[i], bx + 7, by + 12, TEXT, false);
+            boolean on = values[i];
+            g.fill(bx + 119, by + 10, bx + 145, by + 25, on ? accent() : 0xFF3B4658);
+            g.fill(bx + (on ? 135 : 121), by + 12, bx + (on ? 143 : 129), by + 23, 0xFFFFFFFF);
+        }
+        g.drawString(font, "10 extra modules • saved automatically", x + 164, y + 292, MUTED, false);
     }
 
     private void drawCombat(GuiGraphics g, int x, int y, int mx, int my) {
@@ -243,12 +276,25 @@ public final class NovaScreen extends Screen {
         if (inside(mouseX, mouseY, x, y, 520, 42)) {
             dragging = true; dragX = (int)mouseX - panelX; dragY = (int)mouseY - panelY; return true;
         }
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 6; i++) {
             if (inside(mouseX, mouseY, x + 10, y + 60 + i * 31, 122, 31)) {
                 tab = Tab.values()[i]; return true;
             }
         }
-        if (tab == Tab.COMBAT) {
+
+        if (tab == Tab.EXTRAS) {
+            if (inside(mouseX,mouseY,x+164,y+66,154,35)) NovaConfig.extraDirection=!NovaConfig.extraDirection;
+            if (inside(mouseX,mouseY,x+164,y+109,154,35)) NovaConfig.extraClock=!NovaConfig.extraClock;
+            if (inside(mouseX,mouseY,x+164,y+152,154,35)) NovaConfig.extraArmor=!NovaConfig.extraArmor;
+            if (inside(mouseX,mouseY,x+164,y+195,154,35)) NovaConfig.extraEffects=!NovaConfig.extraEffects;
+            if (inside(mouseX,mouseY,x+164,y+238,154,35)) NovaConfig.extraTarget=!NovaConfig.extraTarget;
+            if (inside(mouseX,mouseY,x+328,y+66,154,35)) NovaConfig.extraKeys=!NovaConfig.extraKeys;
+            if (inside(mouseX,mouseY,x+328,y+109,154,35)) NovaConfig.extraWorld=!NovaConfig.extraWorld;
+            if (inside(mouseX,mouseY,x+328,y+152,154,35)) NovaConfig.extraSpeed=!NovaConfig.extraSpeed;
+            if (inside(mouseX,mouseY,x+328,y+195,154,35)) NovaConfig.extraCoords=!NovaConfig.extraCoords;
+            if (inside(mouseX,mouseY,x+328,y+238,154,35)) NovaConfig.extraWatermark=!NovaConfig.extraWatermark;
+            NovaConfig.save();
+        } else if (tab == Tab.COMBAT) {
             if (inside(mouseX, mouseY, x + 164, y + 62, 156, 30)) NovaConfig.esp = !NovaConfig.esp;
             if (inside(mouseX, mouseY, x + 164, y + 96, 156, 30)) NovaConfig.espPlayers = !NovaConfig.espPlayers;
             if (inside(mouseX, mouseY, x + 164, y + 130, 156, 30)) NovaConfig.espMobs = !NovaConfig.espMobs;
@@ -306,6 +352,8 @@ public final class NovaScreen extends Screen {
                 NovaConfig.animationSpeed = 1f; NovaConfig.hud = true; NovaConfig.sprint = false; NovaConfig.fullbright = false; NovaConfig.hudSpeed = true;
                 NovaConfig.esp = false; NovaConfig.espPlayers = true; NovaConfig.espMobs = true; NovaConfig.esp2d = true; NovaConfig.esp3d = false; NovaConfig.espGlow = true; NovaConfig.espThemeColor = true; NovaConfig.espIgnoreInvisible = true; NovaConfig.espRange = 64;
                 NovaConfig.aimbot = false; NovaConfig.autoMace = false; NovaConfig.shieldBreaker = false; NovaConfig.maceAim = false; NovaConfig.combatRange = 6; NovaConfig.aimSmoothness = 0.35f;
+                NovaConfig.extraDirection=true; NovaConfig.extraClock=false; NovaConfig.extraArmor=true; NovaConfig.extraEffects=false; NovaConfig.extraTarget=true;
+                NovaConfig.extraKeys=false; NovaConfig.extraWorld=false; NovaConfig.extraSpeed=false; NovaConfig.extraCoords=false; NovaConfig.extraWatermark=true;
                 NovaConfig.save();
             }
         }
