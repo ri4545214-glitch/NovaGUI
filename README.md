@@ -12,7 +12,8 @@ A client-side Fabric Click GUI mod for Minecraft Java 1.21.11.
 ## GUI features
 
 - Press **Right Shift** to open or close the GUI.
-- Draggable dark interface with Modules, Appearance, Settings and Config tabs.
+- Draggable dark interface with Modules, Combat, Extras, Appearance, Settings and Config tabs.
+- Animated accent particles, smooth panel opening, and persistent settings.
 - Circular HSB color wheel and six accent presets.
 - Animated opening transition with adjustable speed.
 - Settings are saved to `.minecraft/config/novagui.json`.
@@ -41,6 +42,10 @@ GitHub Actions also builds the project on pushes and pull requests to `main`. Do
 - This is a client-side utility mod. Sprint behavior is local and cannot bypass server movement rules.
 - Fullbright changes the local vanilla gamma option; it does not grant server-side permissions or reveal information blocked by server rules.
 - The Background blur toggle remains a saved UI preference; a blur shader is not implemented yet.
+
+## Extra HUD modules
+
+Ten optional modules can be toggled in the Extras tab: Direction HUD, World Clock, Armor Status, Effect Count, Target Info, Keystrokes, World Info, Motion Readout, Extra Coordinates, and Animated Watermark. Their values are saved in `novagui.json`.
 
 ## License
 
