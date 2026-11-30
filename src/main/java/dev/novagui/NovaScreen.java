@@ -160,6 +160,7 @@ public final class NovaScreen extends Screen {
         g.drawString(font, "+", x + 271, y + 272, TEXT, false);
 
         g.drawString(font, "Target " + NovaConfig.combatRange, x + 330, y + 273, TEXT, false);
+        g.drawString(font, "Fair-play guard auto-disables restricted modules on servers", x + 164, y + 298, MUTED, false);
         g.fill(x + 414, y + 266, x + 436, y + 287, PANEL_2);
         g.drawString(font, "-", x + 422, y + 272, TEXT, false);
         g.fill(x + 442, y + 266, x + 464, y + 287, PANEL_2);
