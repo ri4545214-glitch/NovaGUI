@@ -109,8 +109,8 @@ public final class NovaScreen extends Screen {
         drawSmallToggle(g, x + 164, y + 151, "2D boxes", NovaConfig.esp2d, mx, my, 13);
         drawSmallToggle(g, x + 330, y + 151, "3D boxes", NovaConfig.esp3d, mx, my, 14);
         drawSmallToggle(g, x + 164, y + 190, "Fancy glow", NovaConfig.espGlow, mx, my, 15);
-        drawSmallToggle(g, x + 330, y + 190, "Names", NovaConfig.espNames, mx, my, 16);
-        drawSmallToggle(g, x + 164, y + 229, "Health bar", NovaConfig.espHealth, mx, my, 17);
+        drawSmallToggle(g, x + 330, y + 190, "Theme color", NovaConfig.espThemeColor, mx, my, 16);
+        drawSmallToggle(g, x + 164, y + 229, "Ignore invisible", NovaConfig.espIgnoreInvisible, mx, my, 17);
         g.drawString(font, "Range  " + NovaConfig.espRange + " blocks", x + 330, y + 238, TEXT, false);
         g.fill(x + 425, y + 258, x + 448, y + 280, PANEL_2);
         g.drawString(font, "-", x + 434, y + 265, TEXT, false);
@@ -230,7 +230,7 @@ public final class NovaScreen extends Screen {
                 tab = Tab.values()[i]; return true;
             }
         }
-        if (tab == Tab.COMBAT) {\n            if (inside(mouseX, mouseY, x + 164, y + 62, 326, 42)) NovaConfig.esp = !NovaConfig.esp;\n            if (inside(mouseX, mouseY, x + 164, y + 112, 156, 30)) NovaConfig.espPlayers = !NovaConfig.espPlayers;\n            if (inside(mouseX, mouseY, x + 330, y + 112, 156, 30)) NovaConfig.espMobs = !NovaConfig.espMobs;\n            if (inside(mouseX, mouseY, x + 164, y + 151, 156, 30)) NovaConfig.esp2d = !NovaConfig.esp2d;\n            if (inside(mouseX, mouseY, x + 330, y + 151, 156, 30)) NovaConfig.esp3d = !NovaConfig.esp3d;\n            if (inside(mouseX, mouseY, x + 164, y + 190, 156, 30)) NovaConfig.espGlow = !NovaConfig.espGlow;\n            if (inside(mouseX, mouseY, x + 330, y + 190, 156, 30)) NovaConfig.espNames = !NovaConfig.espNames;\n            if (inside(mouseX, mouseY, x + 164, y + 229, 156, 30)) NovaConfig.espHealth = !NovaConfig.espHealth;\n            if (inside(mouseX, mouseY, x + 425, y + 258, 23, 22)) NovaConfig.espRange = Math.max(8, NovaConfig.espRange - 8);\n            if (inside(mouseX, mouseY, x + 455, y + 258, 23, 22)) NovaConfig.espRange = Math.min(128, NovaConfig.espRange + 8);\n            NovaConfig.save();\n        } else if (tab == Tab.MODULES) {
+        if (tab == Tab.COMBAT) {\n            if (inside(mouseX, mouseY, x + 164, y + 62, 326, 42)) NovaConfig.esp = !NovaConfig.esp;\n            if (inside(mouseX, mouseY, x + 164, y + 112, 156, 30)) NovaConfig.espPlayers = !NovaConfig.espPlayers;\n            if (inside(mouseX, mouseY, x + 330, y + 112, 156, 30)) NovaConfig.espMobs = !NovaConfig.espMobs;\n            if (inside(mouseX, mouseY, x + 164, y + 151, 156, 30)) NovaConfig.esp2d = !NovaConfig.esp2d;\n            if (inside(mouseX, mouseY, x + 330, y + 151, 156, 30)) NovaConfig.esp3d = !NovaConfig.esp3d;\n            if (inside(mouseX, mouseY, x + 164, y + 190, 156, 30)) NovaConfig.espGlow = !NovaConfig.espGlow;\n            if (inside(mouseX, mouseY, x + 330, y + 190, 156, 30)) NovaConfig.espThemeColor = !NovaConfig.espThemeColor;\n            if (inside(mouseX, mouseY, x + 164, y + 229, 156, 30)) NovaConfig.espIgnoreInvisible = !NovaConfig.espIgnoreInvisible;\n            if (inside(mouseX, mouseY, x + 425, y + 258, 23, 22)) NovaConfig.espRange = Math.max(8, NovaConfig.espRange - 8);\n            if (inside(mouseX, mouseY, x + 455, y + 258, 23, 22)) NovaConfig.espRange = Math.min(128, NovaConfig.espRange + 8);\n            NovaConfig.save();\n        } else if (tab == Tab.MODULES) {
             if (inside(mouseX, mouseY, x + 164, y + 68, 326, 42)) NovaConfig.hud = !NovaConfig.hud;
             if (inside(mouseX, mouseY, x + 164, y + 119, 326, 42)) NovaConfig.sprint = !NovaConfig.sprint;
             if (inside(mouseX, mouseY, x + 164, y + 170, 326, 42)) NovaConfig.fullbright = !NovaConfig.fullbright;
@@ -264,7 +264,7 @@ public final class NovaScreen extends Screen {
             if (inside(mouseX, mouseY, x + 326, y + 145, 164, 32)) {
                 NovaConfig.accent = 0xFF3296FF; NovaConfig.preset = "Blue";
                 NovaConfig.animations = true; NovaConfig.particles = true; NovaConfig.blur = false;
-                NovaConfig.animationSpeed = 1f; NovaConfig.hud = true; NovaConfig.sprint = false; NovaConfig.fullbright = false;\n                NovaConfig.esp = false; NovaConfig.espPlayers = true; NovaConfig.espMobs = true; NovaConfig.esp2d = true; NovaConfig.esp3d = false; NovaConfig.espGlow = true; NovaConfig.espNames = true; NovaConfig.espHealth = true; NovaConfig.espRange = 64;
+                NovaConfig.animationSpeed = 1f; NovaConfig.hud = true; NovaConfig.sprint = false; NovaConfig.fullbright = false;\n                NovaConfig.esp = false; NovaConfig.espPlayers = true; NovaConfig.espMobs = true; NovaConfig.esp2d = true; NovaConfig.esp3d = false; NovaConfig.espGlow = true; NovaConfig.espThemeColor = true; NovaConfig.espIgnoreInvisible = true; NovaConfig.espRange = 64;
                 NovaConfig.save();
             }
         }
