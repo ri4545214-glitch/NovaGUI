@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "novagui",
+  "version": "${version}",
+  "name": "NovaGUI",
+  "description": "A polished, animated and customizable client Click GUI.",
+  "authors": ["NovaGUI"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.novagui.NovaGuiClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
