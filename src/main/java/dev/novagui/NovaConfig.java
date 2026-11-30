@@ -41,6 +41,8 @@ public final class NovaConfig {
     public static boolean maceAim = false;
     public static int combatRange = 6;
     public static float aimSmoothness = 0.35f;
+    public static boolean extraDirection = true, extraClock = false, extraArmor = true, extraEffects = false, extraTarget = true;
+    public static boolean extraKeys = false, extraWorld = false, extraSpeed = false, extraCoords = false, extraWatermark = true;
 
     private NovaConfig() {}
 
@@ -86,6 +88,8 @@ public final class NovaConfig {
                 maceAim = data.maceAim;
                 combatRange = Math.max(3, Math.min(12, data.combatRange));
                 aimSmoothness = Math.max(0.10f, Math.min(1.0f, data.aimSmoothness));
+                extraDirection=data.extraDirection; extraClock=data.extraClock; extraArmor=data.extraArmor; extraEffects=data.extraEffects; extraTarget=data.extraTarget;
+                extraKeys=data.extraKeys; extraWorld=data.extraWorld; extraSpeed=data.extraSpeed; extraCoords=data.extraCoords; extraWatermark=data.extraWatermark;
             }
         } catch (Exception exception) {
             System.err.println("[NovaGUI] Could not load config: " + exception.getMessage());
@@ -119,5 +123,7 @@ public final class NovaConfig {
         boolean maceAim = NovaConfig.maceAim;
         int combatRange = NovaConfig.combatRange;
         float aimSmoothness = NovaConfig.aimSmoothness;
+        boolean extraDirection=NovaConfig.extraDirection, extraClock=NovaConfig.extraClock, extraArmor=NovaConfig.extraArmor, extraEffects=NovaConfig.extraEffects, extraTarget=NovaConfig.extraTarget;
+        boolean extraKeys=NovaConfig.extraKeys, extraWorld=NovaConfig.extraWorld, extraSpeed=NovaConfig.extraSpeed, extraCoords=NovaConfig.extraCoords, extraWatermark=NovaConfig.extraWatermark;
     }
 }
