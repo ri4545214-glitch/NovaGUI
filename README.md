@@ -1,31 +1,46 @@
 # NovaGUI
 
-A client-side Fabric Click GUI starter mod for Minecraft Java 1.21.11.
+A client-side Fabric Click GUI mod for Minecraft Java 1.21.11.
 
-## Features
-- Right Shift opens the GUI.
+## Working modules
+
+- **HUD** — displays live FPS, XYZ coordinates, health and hunger.
+- **Sprint** — automatically sprints while moving forward, when the player is not sneaking, blocked, riding or flying.
+- **Fullbright** — temporarily sets the vanilla gamma option to maximum and restores the previous value when disabled.
+
+## GUI features
+
+- Press **Right Shift** to open or close the GUI.
 - Draggable dark interface with Modules, Appearance, Settings and Config tabs.
 - Circular HSB color wheel and six accent presets.
 - Animated opening transition with adjustable speed.
-- JSON configuration stored at `.minecraft/config/novagui.json`.
-
-## Current limitations
-HUD, Sprint and Fullbright switches are UI/config foundations only; gameplay behavior is not implemented yet. Background blur is a stored preference and does not apply a shader. This GUI targets desktop Java Edition input; MJ Launcher must expose a keyboard for Right Shift.
+- Settings are saved to `.minecraft/config/novagui.json`.
 
 ## Build
-Requires JDK 21 and internet access for the first Gradle dependency download.
+
+Requires JDK 21 and internet access for Gradle dependencies.
 
 ```bash
 gradle build
 ```
 
-The remapped JAR should be in `build/libs/novagui-1.0.0.jar`.
+The mod JAR is generated in `build/libs/`.
+
+GitHub Actions also builds the project on pushes and pull requests to `main`. Download the build artifact from the Actions run.
 
 ## Install in MJ Launcher
+
 1. Create/select a Minecraft Java 1.21.11 profile with Fabric Loader.
 2. Install Fabric API for 1.21.11.
-3. Put the built JAR in that profile's `mods` folder.
+3. Put the NovaGUI JAR in that profile's `mods` folder.
 4. Launch and press **Right Shift** in-game.
 
+## Notes
+
+- This is a client-side utility mod. Sprint behavior is local and cannot bypass server movement rules.
+- Fullbright changes the local vanilla gamma option; it does not grant server-side permissions or reveal information blocked by server rules.
+- The Background blur toggle remains a saved UI preference; a blur shader is not implemented yet.
+
 ## License
+
 MIT
