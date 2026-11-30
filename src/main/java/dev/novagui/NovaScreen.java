@@ -144,7 +144,10 @@ public final class NovaScreen extends Screen {
         drawToggle(g, x + 164, y + 68, "HUD", "FPS, coordinates, health and hunger", NovaConfig.hud, mx, my, 0);
         drawToggle(g, x + 164, y + 119, "Sprint", "Auto-sprint while moving forward", NovaConfig.sprint, mx, my, 1);
         drawToggle(g, x + 164, y + 170, "Fullbright", "Set gamma to maximum while enabled", NovaConfig.fullbright, mx, my, 2);
-        g.drawString(font, "Combat tab includes player and mob ESP options", x + 164, y + 238, MUTED, false);
+        drawToggle(g, x + 164, y + 221, "Speed HUD", "Show live movement speed in blocks/sec", NovaConfig.hudSpeed, mx, my, 3);
+        int active = (NovaConfig.hud ? 1 : 0) + (NovaConfig.sprint ? 1 : 0)
+                + (NovaConfig.fullbright ? 1 : 0) + (NovaConfig.hudSpeed ? 1 : 0);
+        g.drawString(font, "ACTIVE OPTIONS  " + active + " / 4", x + 164, y + 281, MUTED, false);
     }
 
     private void drawToggle(GuiGraphics g, int x, int y, String title, String desc, boolean enabled, int mx, int my, int id) {
@@ -269,6 +272,7 @@ public final class NovaScreen extends Screen {
             if (inside(mouseX, mouseY, x + 164, y + 68, 326, 42)) NovaConfig.hud = !NovaConfig.hud;
             if (inside(mouseX, mouseY, x + 164, y + 119, 326, 42)) NovaConfig.sprint = !NovaConfig.sprint;
             if (inside(mouseX, mouseY, x + 164, y + 170, 326, 42)) NovaConfig.fullbright = !NovaConfig.fullbright;
+            if (inside(mouseX, mouseY, x + 164, y + 221, 326, 42)) NovaConfig.hudSpeed = !NovaConfig.hudSpeed;
             NovaConfig.save();
         } else if (tab == Tab.APPEARANCE) {
             String[] names = {"Blue", "Purple", "Red", "Green", "Orange", "Pink"};
@@ -299,7 +303,7 @@ public final class NovaScreen extends Screen {
             if (inside(mouseX, mouseY, x + 326, y + 145, 164, 32)) {
                 NovaConfig.accent = 0xFF3296FF; NovaConfig.preset = "Blue";
                 NovaConfig.animations = true; NovaConfig.particles = true; NovaConfig.blur = false;
-                NovaConfig.animationSpeed = 1f; NovaConfig.hud = true; NovaConfig.sprint = false; NovaConfig.fullbright = false;
+                NovaConfig.animationSpeed = 1f; NovaConfig.hud = true; NovaConfig.sprint = false; NovaConfig.fullbright = false; NovaConfig.hudSpeed = true;
                 NovaConfig.esp = false; NovaConfig.espPlayers = true; NovaConfig.espMobs = true; NovaConfig.esp2d = true; NovaConfig.esp3d = false; NovaConfig.espGlow = true; NovaConfig.espThemeColor = true; NovaConfig.espIgnoreInvisible = true; NovaConfig.espRange = 64;
                 NovaConfig.aimbot = false; NovaConfig.autoMace = false; NovaConfig.shieldBreaker = false; NovaConfig.maceAim = false; NovaConfig.combatRange = 6; NovaConfig.aimSmoothness = 0.35f;
                 NovaConfig.save();
