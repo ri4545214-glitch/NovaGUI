@@ -103,19 +103,34 @@ public final class NovaScreen extends Screen {
     }
 
     private void drawCombat(GuiGraphics g, int x, int y, int mx, int my) {
-        drawToggle(g, x + 164, y + 62, "Player / Mob ESP", "Highlight nearby entities in the world", NovaConfig.esp, mx, my, 10);
-        drawSmallToggle(g, x + 164, y + 112, "Players", NovaConfig.espPlayers, mx, my, 11);
-        drawSmallToggle(g, x + 330, y + 112, "Mobs", NovaConfig.espMobs, mx, my, 12);
-        drawSmallToggle(g, x + 164, y + 151, "2D boxes", NovaConfig.esp2d, mx, my, 13);
-        drawSmallToggle(g, x + 330, y + 151, "3D boxes", NovaConfig.esp3d, mx, my, 14);
-        drawSmallToggle(g, x + 164, y + 190, "Fancy glow", NovaConfig.espGlow, mx, my, 15);
-        drawSmallToggle(g, x + 330, y + 190, "Theme color", NovaConfig.espThemeColor, mx, my, 16);
-        drawSmallToggle(g, x + 164, y + 229, "Ignore invisible", NovaConfig.espIgnoreInvisible, mx, my, 17);
-        g.drawString(font, "Range  " + NovaConfig.espRange + " blocks", x + 330, y + 238, TEXT, false);
-        g.fill(x + 425, y + 258, x + 448, y + 280, PANEL_2);
-        g.drawString(font, "-", x + 434, y + 265, TEXT, false);
-        g.fill(x + 455, y + 258, x + 478, y + 280, PANEL_2);
-        g.drawString(font, "+", x + 463, y + 265, TEXT, false);
+        g.drawString(font, "VISUALS", x + 164, y + 48, MUTED, false);
+        g.drawString(font, "COMBAT ASSIST", x + 330, y + 48, MUTED, false);
+
+        drawSmallToggle(g, x + 164, y + 62, "Entity ESP", NovaConfig.esp, mx, my, 10);
+        drawSmallToggle(g, x + 164, y + 96, "Players", NovaConfig.espPlayers, mx, my, 11);
+        drawSmallToggle(g, x + 164, y + 130, "Mobs", NovaConfig.espMobs, mx, my, 12);
+        drawSmallToggle(g, x + 164, y + 164, "2D boxes", NovaConfig.esp2d, mx, my, 13);
+        drawSmallToggle(g, x + 164, y + 198, "3D boxes", NovaConfig.esp3d, mx, my, 14);
+        drawSmallToggle(g, x + 164, y + 232, "Fancy glow", NovaConfig.espGlow, mx, my, 15);
+
+        drawSmallToggle(g, x + 330, y + 62, "Aimbot", NovaConfig.aimbot, mx, my, 20);
+        drawSmallToggle(g, x + 330, y + 96, "Auto mace", NovaConfig.autoMace, mx, my, 21);
+        drawSmallToggle(g, x + 330, y + 130, "Shield breaker", NovaConfig.shieldBreaker, mx, my, 22);
+        drawSmallToggle(g, x + 330, y + 164, "Mace aim", NovaConfig.maceAim, mx, my, 23);
+        drawSmallToggle(g, x + 330, y + 198, "Theme color", NovaConfig.espThemeColor, mx, my, 24);
+        drawSmallToggle(g, x + 330, y + 232, "Ignore invisible", NovaConfig.espIgnoreInvisible, mx, my, 25);
+
+        g.drawString(font, "ESP " + NovaConfig.espRange, x + 164, y + 273, TEXT, false);
+        g.fill(x + 236, y + 266, x + 258, y + 287, PANEL_2);
+        g.drawString(font, "-", x + 244, y + 272, TEXT, false);
+        g.fill(x + 264, y + 266, x + 286, y + 287, PANEL_2);
+        g.drawString(font, "+", x + 271, y + 272, TEXT, false);
+
+        g.drawString(font, "Target " + NovaConfig.combatRange, x + 330, y + 273, TEXT, false);
+        g.fill(x + 414, y + 266, x + 436, y + 287, PANEL_2);
+        g.drawString(font, "-", x + 422, y + 272, TEXT, false);
+        g.fill(x + 442, y + 266, x + 464, y + 287, PANEL_2);
+        g.drawString(font, "+", x + 449, y + 272, TEXT, false);
     }
 
     private void drawSmallToggle(GuiGraphics g, int x, int y, String title, boolean enabled, int mx, int my, int id) {
@@ -230,7 +245,27 @@ public final class NovaScreen extends Screen {
                 tab = Tab.values()[i]; return true;
             }
         }
-        if (tab == Tab.COMBAT) {\n            if (inside(mouseX, mouseY, x + 164, y + 62, 326, 42)) NovaConfig.esp = !NovaConfig.esp;\n            if (inside(mouseX, mouseY, x + 164, y + 112, 156, 30)) NovaConfig.espPlayers = !NovaConfig.espPlayers;\n            if (inside(mouseX, mouseY, x + 330, y + 112, 156, 30)) NovaConfig.espMobs = !NovaConfig.espMobs;\n            if (inside(mouseX, mouseY, x + 164, y + 151, 156, 30)) NovaConfig.esp2d = !NovaConfig.esp2d;\n            if (inside(mouseX, mouseY, x + 330, y + 151, 156, 30)) NovaConfig.esp3d = !NovaConfig.esp3d;\n            if (inside(mouseX, mouseY, x + 164, y + 190, 156, 30)) NovaConfig.espGlow = !NovaConfig.espGlow;\n            if (inside(mouseX, mouseY, x + 330, y + 190, 156, 30)) NovaConfig.espThemeColor = !NovaConfig.espThemeColor;\n            if (inside(mouseX, mouseY, x + 164, y + 229, 156, 30)) NovaConfig.espIgnoreInvisible = !NovaConfig.espIgnoreInvisible;\n            if (inside(mouseX, mouseY, x + 425, y + 258, 23, 22)) NovaConfig.espRange = Math.max(8, NovaConfig.espRange - 8);\n            if (inside(mouseX, mouseY, x + 455, y + 258, 23, 22)) NovaConfig.espRange = Math.min(128, NovaConfig.espRange + 8);\n            NovaConfig.save();\n        } else if (tab == Tab.MODULES) {
+        if (tab == Tab.COMBAT) {
+            if (inside(mouseX, mouseY, x + 164, y + 62, 156, 30)) NovaConfig.esp = !NovaConfig.esp;
+            if (inside(mouseX, mouseY, x + 164, y + 96, 156, 30)) NovaConfig.espPlayers = !NovaConfig.espPlayers;
+            if (inside(mouseX, mouseY, x + 164, y + 130, 156, 30)) NovaConfig.espMobs = !NovaConfig.espMobs;
+            if (inside(mouseX, mouseY, x + 164, y + 164, 156, 30)) NovaConfig.esp2d = !NovaConfig.esp2d;
+            if (inside(mouseX, mouseY, x + 164, y + 198, 156, 30)) NovaConfig.esp3d = !NovaConfig.esp3d;
+            if (inside(mouseX, mouseY, x + 164, y + 232, 156, 30)) NovaConfig.espGlow = !NovaConfig.espGlow;
+
+            if (inside(mouseX, mouseY, x + 330, y + 62, 156, 30)) NovaConfig.aimbot = !NovaConfig.aimbot;
+            if (inside(mouseX, mouseY, x + 330, y + 96, 156, 30)) NovaConfig.autoMace = !NovaConfig.autoMace;
+            if (inside(mouseX, mouseY, x + 330, y + 130, 156, 30)) NovaConfig.shieldBreaker = !NovaConfig.shieldBreaker;
+            if (inside(mouseX, mouseY, x + 330, y + 164, 156, 30)) NovaConfig.maceAim = !NovaConfig.maceAim;
+            if (inside(mouseX, mouseY, x + 330, y + 198, 156, 30)) NovaConfig.espThemeColor = !NovaConfig.espThemeColor;
+            if (inside(mouseX, mouseY, x + 330, y + 232, 156, 30)) NovaConfig.espIgnoreInvisible = !NovaConfig.espIgnoreInvisible;
+
+            if (inside(mouseX, mouseY, x + 236, y + 266, 22, 21)) NovaConfig.espRange = Math.max(8, NovaConfig.espRange - 8);
+            if (inside(mouseX, mouseY, x + 264, y + 266, 22, 21)) NovaConfig.espRange = Math.min(128, NovaConfig.espRange + 8);
+            if (inside(mouseX, mouseY, x + 414, y + 266, 22, 21)) NovaConfig.combatRange = Math.max(3, NovaConfig.combatRange - 1);
+            if (inside(mouseX, mouseY, x + 442, y + 266, 22, 21)) NovaConfig.combatRange = Math.min(12, NovaConfig.combatRange + 1);
+            NovaConfig.save();
+        } else if (tab == Tab.MODULES) {
             if (inside(mouseX, mouseY, x + 164, y + 68, 326, 42)) NovaConfig.hud = !NovaConfig.hud;
             if (inside(mouseX, mouseY, x + 164, y + 119, 326, 42)) NovaConfig.sprint = !NovaConfig.sprint;
             if (inside(mouseX, mouseY, x + 164, y + 170, 326, 42)) NovaConfig.fullbright = !NovaConfig.fullbright;
