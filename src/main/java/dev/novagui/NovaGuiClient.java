@@ -22,6 +22,7 @@ public final class NovaGuiClient implements ClientModInitializer {
     public void onInitializeClient() {
         NovaConfig.load();
         NovaESP.register();
+        NovaCombat.register();
 
         openGui = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.novagui.open",
