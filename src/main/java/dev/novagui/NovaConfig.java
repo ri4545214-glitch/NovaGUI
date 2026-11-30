@@ -34,6 +34,13 @@ public final class NovaConfig {
     public static boolean espIgnoreInvisible = true;
     public static int espRange = 64;
 
+    public static boolean aimbot = false;
+    public static boolean autoMace = false;
+    public static boolean shieldBreaker = false;
+    public static boolean maceAim = false;
+    public static int combatRange = 6;
+    public static float aimSmoothness = 0.35f;
+
     private NovaConfig() {}
 
     public static void save() {
@@ -71,6 +78,12 @@ public final class NovaConfig {
                 espThemeColor = data.espThemeColor;
                 espIgnoreInvisible = data.espIgnoreInvisible;
                 espRange = Math.max(8, Math.min(128, data.espRange));
+                aimbot = data.aimbot;
+                autoMace = data.autoMace;
+                shieldBreaker = data.shieldBreaker;
+                maceAim = data.maceAim;
+                combatRange = Math.max(3, Math.min(12, data.combatRange));
+                aimSmoothness = Math.max(0.10f, Math.min(1.0f, data.aimSmoothness));
             }
         } catch (Exception exception) {
             System.err.println("[NovaGUI] Could not load config: " + exception.getMessage());
@@ -97,5 +110,11 @@ public final class NovaConfig {
         boolean espThemeColor = NovaConfig.espThemeColor;
         boolean espIgnoreInvisible = NovaConfig.espIgnoreInvisible;
         int espRange = NovaConfig.espRange;
+        boolean aimbot = NovaConfig.aimbot;
+        boolean autoMace = NovaConfig.autoMace;
+        boolean shieldBreaker = NovaConfig.shieldBreaker;
+        boolean maceAim = NovaConfig.maceAim;
+        int combatRange = NovaConfig.combatRange;
+        float aimSmoothness = NovaConfig.aimSmoothness;
     }
 }
