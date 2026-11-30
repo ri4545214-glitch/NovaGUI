@@ -26,6 +26,8 @@ public final class NovaCombat {
     }
 
     private static void tick(Minecraft mc) {
+        NovaSafety.enforce(mc);
+        if (NovaSafety.isMultiplayer(mc)) { currentTarget = null; return; }
         if (mc.player == null || mc.level == null || mc.gameMode == null
                 || mc.screen != null || mc.player.isSpectator()) {
             currentTarget = null;
