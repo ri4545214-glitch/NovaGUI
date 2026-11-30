@@ -46,6 +46,7 @@ public final class NovaGuiClient implements ClientModInitializer {
                 }
             }
 
+            NovaSafety.enforce(client);
             updateSprint(client);
             updateFullbright(client);
         });
