@@ -1,0 +1,279 @@
+package dev.novagui;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import org.lwjgl.glfw.GLFW;
+
+import java.awt.Color;
+
+public final class NovaScreen extends Screen {
+    private enum Tab { MODULES, APPEARANCE, SETTINGS, CONFIG }
+    private Tab tab = Tab.MODULES;
+    private long openedAt = System.currentTimeMillis();
+    private boolean dragging;
+    private int dragX, dragY;
+    private int panelX = 0, panelY = 0;
+    private boolean initialized;
+
+    private static final int BG = 0xF0101420;
+    private static final int PANEL = 0xFF171E2D;
+    private static final int PANEL_2 = 0xFF202A3D;
+    private static final int TEXT = 0xFFF0F4FC;
+    private static final int MUTED = 0xFF9AA8BD;
+
+    public NovaScreen() {
+        super(Component.literal("NovaGUI"));
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        if (!initialized) {
+            panelX = (width - 520) / 2;
+            panelY = (height - 330) / 2;
+            initialized = true;
+        }
+    }
+
+    private int accent() { return NovaConfig.accent; }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        g.fill(0, 0, width, height, 0x99060A12);
+
+        float progress = NovaConfig.animations
+                ? Math.min(1f, (System.currentTimeMillis() - openedAt) / (180f / NovaConfig.animationSpeed))
+                : 1f;
+        int w = (int)(520 * ease(progress));
+        int h = (int)(330 * ease(progress));
+        int x = panelX + (520 - w) / 2;
+        int y = panelY + (330 - h) / 2;
+
+        g.fill(x, y, x + w, y + h, BG);
+        g.fill(x, y, x + w, y + 3, accent());
+        g.fill(x, y + 3, x + 142, y + h, PANEL);
+        g.fill(x + 142, y + 3, x + w, y + h, 0xFF111824);
+
+        g.drawString(font, "NOVA", x + 18, y + 18, TEXT, false);
+        g.drawString(font, "CLIENT  /  1.21.11", x + 18, y + 31, MUTED, false);
+        drawNav(g, x, y, mouseX, mouseY);
+
+        g.drawString(font, tabTitle(), x + 164, y + 22, TEXT, false);
+        g.drawString(font, "Customize your client experience", x + 164, y + 36, MUTED, false);
+
+        switch (tab) {
+            case MODULES -> drawModules(g, x, y, mouseX, mouseY);
+            case APPEARANCE -> drawAppearance(g, x, y, mouseX, mouseY);
+            case SETTINGS -> drawSettings(g, x, y, mouseX, mouseY);
+            case CONFIG -> drawConfig(g, x, y, mouseX, mouseY);
+        }
+        g.drawString(font, "RIGHT SHIFT  •  CLOSE", x + 350, y + 310, MUTED, false);
+    }
+
+    private float ease(float t) { return 1f - (1f - t) * (1f - t) * (1f - t); }
+
+    private String tabTitle() {
+        return switch (tab) {
+            case MODULES -> "Modules";
+            case APPEARANCE -> "Appearance";
+            case SETTINGS -> "Settings";
+            case CONFIG -> "Configuration";
+        };
+    }
+
+    private void drawNav(GuiGraphics g, int x, int y, int mx, int my) {
+        String[] names = {"Modules", "Appearance", "Settings", "Config"};
+        Tab[] tabs = Tab.values();
+        for (int i = 0; i < names.length; i++) {
+            int yy = y + 65 + i * 31;
+            boolean active = tab == tabs[i];
+            if (active || inside(mx, my, x + 10, yy - 5, 122, 25)) {
+                g.fill(x + 10, yy - 5, x + 132, yy + 20, active ? 0xFF29364C : PANEL_2);
+                if (active) g.fill(x + 10, yy - 5, x + 13, yy + 20, accent());
+            }
+            g.drawString(font, names[i], x + 23, yy + 3, active ? TEXT : MUTED, false);
+        }
+        g.fill(x + 15, y + 285, x + 127, y + 286, 0xFF303A4B);
+        g.drawString(font, "NovaGUI  v1.0.0", x + 18, y + 297, MUTED, false);
+    }
+
+    private void drawModules(GuiGraphics g, int x, int y, int mx, int my) {
+        drawToggle(g, x + 164, y + 68, "HUD", "Client information overlay", NovaConfig.hud, mx, my, 0);
+        drawToggle(g, x + 164, y + 119, "Sprint", "Hold sprint automatically", NovaConfig.sprint, mx, my, 1);
+        drawToggle(g, x + 164, y + 170, "Fullbright", "Increase world brightness", NovaConfig.fullbright, mx, my, 2);
+        g.drawString(font, "Click a card to toggle its module", x + 164, y + 238, MUTED, false);
+    }
+
+    private void drawToggle(GuiGraphics g, int x, int y, String title, String desc, boolean enabled, int mx, int my, int id) {
+        g.fill(x, y, x + 326, y + 42, PANEL);
+        g.drawString(font, title, x + 12, y + 8, TEXT, false);
+        g.drawString(font, desc, x + 12, y + 22, MUTED, false);
+        int sx = x + 282, sy = y + 13;
+        g.fill(sx, sy, sx + 32, sy + 16, enabled ? accent() : 0xFF3B4658);
+        g.fill(sx + (enabled ? 18 : 2), sy + 2, sx + (enabled ? 30 : 14), sy + 14, 0xFFFFFFFF);
+    }
+
+    private void drawAppearance(GuiGraphics g, int x, int y, int mx, int my) {
+        g.drawString(font, "ACCENT COLOR", x + 164, y + 66, MUTED, false);
+        drawColorWheel(g, x + 248, y + 148, 65, mx, my);
+        g.fill(x + 164, y + 244, x + 198, y + 266, accent());
+        g.drawString(font, String.format("#%06X", accent() & 0xFFFFFF), x + 207, y + 251, TEXT, false);
+        g.drawString(font, "Click the wheel to choose a color", x + 164, y + 282, MUTED, false);
+        String[] presets = {"Blue", "Purple", "Red", "Green", "Orange", "Pink"};
+        for (int i = 0; i < presets.length; i++) {
+            int px = x + 164 + (i % 3) * 108;
+            int py = y + 82 + (i / 3) * 28;
+            int c = presetColor(i);
+            g.fill(px, py, px + 96, py + 21, PANEL_2);
+            g.fill(px + 5, py + 5, px + 16, py + 16, c);
+            g.drawString(font, presets[i], px + 22, py + 7, TEXT, false);
+        }
+    }
+
+    private int presetColor(int i) {
+        return switch (i) {
+            case 0 -> 0xFF3296FF; case 1 -> 0xFF9B6BFF; case 2 -> 0xFFFF5364;
+            case 3 -> 0xFF35D18A; case 4 -> 0xFFFFA34D; default -> 0xFFFF70B8;
+        };
+    }
+
+    private void drawColorWheel(GuiGraphics g, int cx, int cy, int radius, int mx, int my) {
+        for (int yy = -radius; yy <= radius; yy++) {
+            for (int xx = -radius; xx <= radius; xx++) {
+                double d = Math.sqrt(xx * xx + yy * yy);
+                if (d <= radius) {
+                    float hue = (float)((Math.atan2(yy, xx) / (Math.PI * 2) + 1) % 1);
+                    float sat = (float)(d / radius);
+                    int rgb = Color.HSBtoRGB(hue, sat, 1f) | 0xFF000000;
+                    g.fill(cx + xx, cy + yy, cx + xx + 1, cy + yy + 1, rgb);
+                }
+            }
+        }
+        g.fill(cx - 4, cy - 4, cx + 5, cy + 5, 0xFFFFFFFF);
+        g.fill(cx - 2, cy - 2, cx + 3, cy + 3, accent());
+    }
+
+    private void drawSettings(GuiGraphics g, int x, int y, int mx, int my) {
+        drawSetting(g, x, y, "GUI animations", "Smooth opening and transitions", NovaConfig.animations, 0, mx, my);
+        drawSetting(g, x, y, "Particles", "Decorative interface particles", NovaConfig.particles, 1, mx, my);
+        drawSetting(g, x, y, "Background blur", "Enable the optional blur effect", NovaConfig.blur, 2, mx, my);
+        g.drawString(font, "Animation speed", x + 164, y + 244, TEXT, false);
+        g.drawString(font, String.format("%.2fx", NovaConfig.animationSpeed), x + 420, y + 244, MUTED, false);
+        g.fill(x + 164, y + 263, x + 466, y + 268, PANEL_2);
+        g.fill(x + 164, y + 263, x + 164 + (int)(302 * ((NovaConfig.animationSpeed - .25f) / 2.25f)), y + 268, accent());
+    }
+
+    private void drawSetting(GuiGraphics g, int x, int y, String title, String desc, boolean value, int id, int mx, int my) {
+        int yy = y + 68 + id * 52;
+        g.fill(x + 164, yy, x + 490, yy + 42, PANEL);
+        g.drawString(font, title, x + 176, yy + 8, TEXT, false);
+        g.drawString(font, desc, x + 176, yy + 22, MUTED, false);
+        int sx = x + 446, sy = yy + 13;
+        g.fill(sx, sy, sx + 32, sy + 16, value ? accent() : 0xFF3B4658);
+        g.fill(sx + (value ? 18 : 2), sy + 2, sx + (value ? 30 : 14), sy + 14, 0xFFFFFFFF);
+    }
+
+    private void drawConfig(GuiGraphics g, int x, int y, int mx, int my) {
+        g.fill(x + 164, y + 70, x + 490, y + 124, PANEL);
+        g.drawString(font, "Default profile", x + 178, y + 83, TEXT, false);
+        g.drawString(font, "novagui.json", x + 178, y + 99, MUTED, false);
+        g.fill(x + 164, y + 145, x + 310, y + 177, accent());
+        g.drawString(font, "SAVE CONFIG", x + 195, y + 157, 0xFFFFFFFF, false);
+        g.fill(x + 326, y + 145, x + 490, y + 177, PANEL_2);
+        g.drawString(font, "RESET DEFAULTS", x + 351, y + 157, TEXT, false);
+        g.drawString(font, "Configuration is stored in .minecraft/config/", x + 164, y + 210, MUTED, false);
+        g.drawString(font, "Your settings load automatically next launch.", x + 164, y + 226, MUTED, false);
+    }
+
+    private boolean inside(double mx, double my, int x, int y, int w, int h) {
+        return mx >= x && mx <= x + w && my >= y && my <= y + h;
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+        int x = panelX, y = panelY;
+        if (inside(mouseX, mouseY, x, y, 520, 42)) {
+            dragging = true; dragX = (int)mouseX - panelX; dragY = (int)mouseY - panelY; return true;
+        }
+        for (int i = 0; i < 4; i++) {
+            if (inside(mouseX, mouseY, x + 10, y + 60 + i * 31, 122, 31)) {
+                tab = Tab.values()[i]; return true;
+            }
+        }
+        if (tab == Tab.MODULES) {
+            if (inside(mouseX, mouseY, x + 164, y + 68, 326, 42)) NovaConfig.hud = !NovaConfig.hud;
+            if (inside(mouseX, mouseY, x + 164, y + 119, 326, 42)) NovaConfig.sprint = !NovaConfig.sprint;
+            if (inside(mouseX, mouseY, x + 164, y + 170, 326, 42)) NovaConfig.fullbright = !NovaConfig.fullbright;
+            NovaConfig.save();
+        } else if (tab == Tab.APPEARANCE) {
+            String[] names = {"Blue", "Purple", "Red", "Green", "Orange", "Pink"};
+            for (int i = 0; i < 6; i++) {
+                int px = x + 164 + (i % 3) * 108, py = y + 82 + (i / 3) * 28;
+                if (inside(mouseX, mouseY, px, py, 96, 21)) {
+                    NovaConfig.accent = presetColor(i); NovaConfig.preset = names[i]; NovaConfig.save(); return true;
+                }
+            }
+            int cx = x + 248, cy = y + 148;
+            int dx = (int)mouseX - cx, dy = (int)mouseY - cy;
+            if (dx * dx + dy * dy <= 65 * 65) {
+                float hue = (float)((Math.atan2(dy, dx) / (Math.PI * 2) + 1) % 1);
+                float sat = Math.min(1f, (float)Math.sqrt(dx * dx + dy * dy) / 65f);
+                NovaConfig.accent = Color.HSBtoRGB(hue, sat, 1f) | 0xFF000000;
+                NovaConfig.preset = "Custom"; NovaConfig.save(); return true;
+            }
+        } else if (tab == Tab.SETTINGS) {
+            if (inside(mouseX, mouseY, x + 164, y + 68, 326, 42)) NovaConfig.animations = !NovaConfig.animations;
+            if (inside(mouseX, mouseY, x + 164, y + 120, 326, 42)) NovaConfig.particles = !NovaConfig.particles;
+            if (inside(mouseX, mouseY, x + 164, y + 172, 326, 42)) NovaConfig.blur = !NovaConfig.blur;
+            if (inside(mouseX, mouseY, x + 164, y + 252, 302, 24)) {
+                NovaConfig.animationSpeed = Math.max(.25f, Math.min(2.5f, .25f + ((float)mouseX - (x + 164)) / 302f * 2.25f));
+            }
+            NovaConfig.save();
+        } else if (tab == Tab.CONFIG) {
+            if (inside(mouseX, mouseY, x + 164, y + 145, 146, 32)) NovaConfig.save();
+            if (inside(mouseX, mouseY, x + 326, y + 145, 164, 32)) {
+                NovaConfig.accent = 0xFF3296FF; NovaConfig.preset = "Blue";
+                NovaConfig.animations = true; NovaConfig.particles = true; NovaConfig.blur = false;
+                NovaConfig.animationSpeed = 1f; NovaConfig.hud = true; NovaConfig.sprint = false; NovaConfig.fullbright = false;
+                NovaConfig.save();
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (dragging) {
+            panelX = Math.max(0, Math.min(width - 520, (int)mouseX - this.dragX));
+            panelY = Math.max(0, Math.min(height - 330, (int)mouseY - this.dragY));
+            return true;
+        }
+        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        dragging = false;
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            onClose();
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean isPauseScreen() { return false; }
+
+    @Override
+    public void onClose() {
+        NovaConfig.save();
+        super.onClose();
+    }
+}
