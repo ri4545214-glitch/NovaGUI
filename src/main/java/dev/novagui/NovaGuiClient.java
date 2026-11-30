@@ -21,6 +21,7 @@ public final class NovaGuiClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         NovaConfig.load();
+        NovaESP.register();
 
         openGui = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.novagui.open",
