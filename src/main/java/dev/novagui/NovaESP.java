@@ -4,7 +4,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -23,11 +23,11 @@ public final class NovaESP {
     private static void render(WorldRenderContext context) {
         Minecraft mc = Minecraft.getInstance();
         if (!NovaConfig.esp || mc.player == null || mc.level == null
-                || context.matrixStack() == null || context.consumers() == null) return;
+                || context.matrices() == null || context.consumers() == null) return;
 
-        Vec3 camera = context.camera().position();
+        Vec3 camera = context.worldState().cameraRenderState.pos;
         PoseStack matrices = context.matrixStack();
-        VertexConsumer lines = context.consumers().getBuffer(RenderType.lines());
+        VertexConsumer lines = context.consumers().getBuffer(RenderTypes.lines());
 
         for (Entity entity : mc.level.entitiesForRendering()) {
             if (!(entity instanceof LivingEntity living) || entity == mc.player || !living.isAlive()) continue;
