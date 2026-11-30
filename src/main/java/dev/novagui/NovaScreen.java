@@ -99,9 +99,9 @@ public final class NovaScreen extends Screen {
     }
 
     private void drawModules(GuiGraphics g, int x, int y, int mx, int my) {
-        drawToggle(g, x + 164, y + 68, "HUD", "Client information overlay", NovaConfig.hud, mx, my, 0);
-        drawToggle(g, x + 164, y + 119, "Sprint", "Hold sprint automatically", NovaConfig.sprint, mx, my, 1);
-        drawToggle(g, x + 164, y + 170, "Fullbright", "Increase world brightness", NovaConfig.fullbright, mx, my, 2);
+        drawToggle(g, x + 164, y + 68, "HUD", "FPS, coordinates, health and hunger", NovaConfig.hud, mx, my, 0);
+        drawToggle(g, x + 164, y + 119, "Sprint", "Auto-sprint while moving forward", NovaConfig.sprint, mx, my, 1);
+        drawToggle(g, x + 164, y + 170, "Fullbright", "Set gamma to maximum while enabled", NovaConfig.fullbright, mx, my, 2);
         g.drawString(font, "Click a card to toggle its module", x + 164, y + 238, MUTED, false);
     }
 
