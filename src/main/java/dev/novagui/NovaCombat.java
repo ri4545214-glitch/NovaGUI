@@ -100,14 +100,14 @@ public final class NovaCombat {
 
     private static void selectMace(Minecraft mc) {
         int slot = findHotbarItem(mc, Items.MACE);
-        if (slot >= 0) mc.player.getInventory().selected = slot;
+        if (slot >= 0) mc.player.getInventory().setSelectedSlot(slot);
     }
 
     private static void selectAxe(Minecraft mc) {
         for (int i = 0; i < 9; i++) {
             ItemStack stack = mc.player.getInventory().getItem(i);
             if (stack.getItem() instanceof AxeItem) {
-                mc.player.getInventory().selected = i;
+                mc.player.getInventory().setSelectedSlot(i);
                 return;
             }
         }
