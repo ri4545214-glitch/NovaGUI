@@ -23,6 +23,16 @@ public final class NovaConfig {
     public static boolean sprint = false;
     public static boolean fullbright = false;
 
+    public static boolean esp = false;
+    public static boolean espPlayers = true;
+    public static boolean espMobs = true;
+    public static boolean esp2d = true;
+    public static boolean esp3d = false;
+    public static boolean espGlow = true;
+    public static boolean espNames = true;
+    public static boolean espHealth = true;
+    public static int espRange = 64;
+
     private NovaConfig() {}
 
     public static void save() {
@@ -50,6 +60,15 @@ public final class NovaConfig {
                 hud = data.hud;
                 sprint = data.sprint;
                 fullbright = data.fullbright;
+                esp = data.esp;
+                espPlayers = data.espPlayers;
+                espMobs = data.espMobs;
+                esp2d = data.esp2d;
+                esp3d = data.esp3d;
+                espGlow = data.espGlow;
+                espNames = data.espNames;
+                espHealth = data.espHealth;
+                espRange = Math.max(8, Math.min(128, data.espRange));
             }
         } catch (Exception exception) {
             System.err.println("[NovaGUI] Could not load config: " + exception.getMessage());
@@ -66,5 +85,14 @@ public final class NovaConfig {
         boolean hud = NovaConfig.hud;
         boolean sprint = NovaConfig.sprint;
         boolean fullbright = NovaConfig.fullbright;
+        boolean esp = NovaConfig.esp;
+        boolean espPlayers = NovaConfig.espPlayers;
+        boolean espMobs = NovaConfig.espMobs;
+        boolean esp2d = NovaConfig.esp2d;
+        boolean esp3d = NovaConfig.esp3d;
+        boolean espGlow = NovaConfig.espGlow;
+        boolean espNames = NovaConfig.espNames;
+        boolean espHealth = NovaConfig.espHealth;
+        int espRange = NovaConfig.espRange;
     }
 }
