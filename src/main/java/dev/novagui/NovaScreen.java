@@ -299,7 +299,8 @@ public final class NovaScreen extends Screen {
             if (inside(mouseX, mouseY, x + 326, y + 145, 164, 32)) {
                 NovaConfig.accent = 0xFF3296FF; NovaConfig.preset = "Blue";
                 NovaConfig.animations = true; NovaConfig.particles = true; NovaConfig.blur = false;
-                NovaConfig.animationSpeed = 1f; NovaConfig.hud = true; NovaConfig.sprint = false; NovaConfig.fullbright = false;\n                NovaConfig.esp = false; NovaConfig.espPlayers = true; NovaConfig.espMobs = true; NovaConfig.esp2d = true; NovaConfig.esp3d = false; NovaConfig.espGlow = true; NovaConfig.espThemeColor = true; NovaConfig.espIgnoreInvisible = true; NovaConfig.espRange = 64;
+                NovaConfig.animationSpeed = 1f; NovaConfig.hud = true; NovaConfig.sprint = false; NovaConfig.fullbright = false;
+                NovaConfig.esp = false; NovaConfig.espPlayers = true; NovaConfig.espMobs = true; NovaConfig.esp2d = true; NovaConfig.esp3d = false; NovaConfig.espGlow = true; NovaConfig.espThemeColor = true; NovaConfig.espIgnoreInvisible = true; NovaConfig.espRange = 64;
                 NovaConfig.aimbot = false; NovaConfig.autoMace = false; NovaConfig.shieldBreaker = false; NovaConfig.maceAim = false; NovaConfig.combatRange = 6; NovaConfig.aimSmoothness = 0.35f;
                 NovaConfig.save();
             }
