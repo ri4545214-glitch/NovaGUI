@@ -44,3 +44,15 @@ GitHub Actions also builds the project on pushes and pull requests to `main`. Do
 ## License
 
 MIT
+
+
+## Combat modules
+
+The Combat tab includes configurable entity ESP (players/mobs, 2D/3D outlines, glow, theme color, invisibility filter and range) plus optional PvP assistance:
+
+- **Aimbot** — smoothly aims at the nearest visible player in range.
+- **Auto Mace** — selects a hotbar mace and attacks while falling for a smash hit.
+- **Shield Breaker** — switches to a hotbar axe and attacks a player who is actively blocking.
+- **Mace Aim** — adjusts aim above the target while a mace is held.
+
+These options are disabled by default. Use only in single-player, private testing, or servers where combat automation is allowed; public servers may prohibit it.
