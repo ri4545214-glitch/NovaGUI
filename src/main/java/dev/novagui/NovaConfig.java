@@ -22,6 +22,7 @@ public final class NovaConfig {
     public static boolean hud = true;
     public static boolean sprint = false;
     public static boolean fullbright = false;
+    public static boolean hudSpeed = true;
 
     public static boolean esp = false;
     public static boolean espPlayers = true;
@@ -68,6 +69,7 @@ public final class NovaConfig {
                 hud = data.hud;
                 sprint = data.sprint;
                 fullbright = data.fullbright;
+                hudSpeed = data.hudSpeed;
                 esp = data.esp;
                 espPlayers = data.espPlayers;
                 espMobs = data.espMobs;
@@ -100,6 +102,7 @@ public final class NovaConfig {
         boolean hud = NovaConfig.hud;
         boolean sprint = NovaConfig.sprint;
         boolean fullbright = NovaConfig.fullbright;
+        boolean hudSpeed = NovaConfig.hudSpeed;
         boolean esp = NovaConfig.esp;
         boolean espPlayers = NovaConfig.espPlayers;
         boolean espMobs = NovaConfig.espMobs;
