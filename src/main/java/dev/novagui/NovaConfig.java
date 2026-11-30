@@ -30,7 +30,8 @@ public final class NovaConfig {
     public static boolean esp3d = false;
     public static boolean espGlow = true;
     public static boolean espNames = true;
-    public static boolean espHealth = true;
+    public static boolean espThemeColor = true;
+    public static boolean espIgnoreInvisible = true;
     public static int espRange = 64;
 
     private NovaConfig() {}
@@ -67,7 +68,8 @@ public final class NovaConfig {
                 esp3d = data.esp3d;
                 espGlow = data.espGlow;
                 espNames = data.espNames;
-                espHealth = data.espHealth;
+                espThemeColor = data.espThemeColor;
+                espIgnoreInvisible = data.espIgnoreInvisible;
                 espRange = Math.max(8, Math.min(128, data.espRange));
             }
         } catch (Exception exception) {
@@ -92,7 +94,8 @@ public final class NovaConfig {
         boolean esp3d = NovaConfig.esp3d;
         boolean espGlow = NovaConfig.espGlow;
         boolean espNames = NovaConfig.espNames;
-        boolean espHealth = NovaConfig.espHealth;
+        boolean espThemeColor = NovaConfig.espThemeColor;
+        boolean espIgnoreInvisible = NovaConfig.espIgnoreInvisible;
         int espRange = NovaConfig.espRange;
     }
 }
