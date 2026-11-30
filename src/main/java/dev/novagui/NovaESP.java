@@ -38,10 +38,12 @@ public final class NovaESP {
 
             double distance = mc.player.distanceTo(entity);
             if (distance > NovaConfig.espRange) continue;
+            if (NovaConfig.espIgnoreInvisible && living.isInvisible()) continue;
 
-            float r = isPlayer ? 0.25f : 1.0f;
-            float g = isPlayer ? 0.75f : 0.55f;
-            float b = isPlayer ? 1.0f : 0.2f;
+            int theme = NovaConfig.accent;
+            float r = NovaConfig.espThemeColor ? ((theme >> 16) & 255) / 255.0f : (isPlayer ? 0.25f : 1.0f);
+            float g = NovaConfig.espThemeColor ? ((theme >> 8) & 255) / 255.0f : (isPlayer ? 0.75f : 0.55f);
+            float b = NovaConfig.espThemeColor ? (theme & 255) / 255.0f : (isPlayer ? 1.0f : 0.2f);
 
             AABB worldBox = entity.getBoundingBox().inflate(0.035);
             AABB relative = worldBox.move(-camera.x, -camera.y, -camera.z);
