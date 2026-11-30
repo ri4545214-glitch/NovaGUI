@@ -4,9 +4,10 @@ A client-side Fabric Click GUI mod for Minecraft Java 1.21.11.
 
 ## Working modules
 
-- **HUD** — displays live FPS, XYZ coordinates, health and hunger.
+- **HUD** — displays live FPS, XYZ coordinates, health, hunger and optional movement speed in blocks per second.
 - **Sprint** — automatically sprints while moving forward, when the player is not sneaking, blocked, riding or flying.
 - **Fullbright** — temporarily sets the vanilla gamma option to maximum and restores the previous value when disabled.
+- **Speed HUD** — adds a live blocks-per-second readout to the compact HUD panel.
 
 ## GUI features
 
