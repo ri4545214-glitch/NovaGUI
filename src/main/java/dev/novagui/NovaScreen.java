@@ -8,7 +8,7 @@ import org.lwjgl.glfw.GLFW;
 import java.awt.Color;
 
 public final class NovaScreen extends Screen {
-    private enum Tab { MODULES, APPEARANCE, SETTINGS, CONFIG }
+    private enum Tab { MODULES, COMBAT, APPEARANCE, SETTINGS, CONFIG }
     private Tab tab = Tab.MODULES;
     private long openedAt = System.currentTimeMillis();
     private boolean dragging;
@@ -64,6 +64,7 @@ public final class NovaScreen extends Screen {
 
         switch (tab) {
             case MODULES -> drawModules(g, x, y, mouseX, mouseY);
+            case COMBAT -> drawCombat(g, x, y, mouseX, mouseY);
             case APPEARANCE -> drawAppearance(g, x, y, mouseX, mouseY);
             case SETTINGS -> drawSettings(g, x, y, mouseX, mouseY);
             case CONFIG -> drawConfig(g, x, y, mouseX, mouseY);
@@ -76,6 +77,7 @@ public final class NovaScreen extends Screen {
     private String tabTitle() {
         return switch (tab) {
             case MODULES -> "Modules";
+            case COMBAT -> "Combat";
             case APPEARANCE -> "Appearance";
             case SETTINGS -> "Settings";
             case CONFIG -> "Configuration";
@@ -83,7 +85,7 @@ public final class NovaScreen extends Screen {
     }
 
     private void drawNav(GuiGraphics g, int x, int y, int mx, int my) {
-        String[] names = {"Modules", "Appearance", "Settings", "Config"};
+        String[] names = {"Modules", "Combat", "Appearance", "Settings", "Config"};
         Tab[] tabs = Tab.values();
         for (int i = 0; i < names.length; i++) {
             int yy = y + 65 + i * 31;
@@ -98,11 +100,34 @@ public final class NovaScreen extends Screen {
         g.drawString(font, "NovaGUI  v1.0.0", x + 18, y + 297, MUTED, false);
     }
 
+    private void drawCombat(GuiGraphics g, int x, int y, int mx, int my) {
+        drawToggle(g, x + 164, y + 62, "Player / Mob ESP", "Highlight nearby entities in the world", NovaConfig.esp, mx, my, 10);
+        drawSmallToggle(g, x + 164, y + 112, "Players", NovaConfig.espPlayers, mx, my, 11);
+        drawSmallToggle(g, x + 330, y + 112, "Mobs", NovaConfig.espMobs, mx, my, 12);
+        drawSmallToggle(g, x + 164, y + 151, "2D boxes", NovaConfig.esp2d, mx, my, 13);
+        drawSmallToggle(g, x + 330, y + 151, "3D boxes", NovaConfig.esp3d, mx, my, 14);
+        drawSmallToggle(g, x + 164, y + 190, "Fancy glow", NovaConfig.espGlow, mx, my, 15);
+        drawSmallToggle(g, x + 330, y + 190, "Names", NovaConfig.espNames, mx, my, 16);
+        drawSmallToggle(g, x + 164, y + 229, "Health bar", NovaConfig.espHealth, mx, my, 17);
+        g.drawString(font, "Range  " + NovaConfig.espRange + " blocks", x + 330, y + 238, TEXT, false);
+        g.fill(x + 425, y + 258, x + 448, y + 280, PANEL_2);
+        g.drawString(font, "-", x + 434, y + 265, TEXT, false);
+        g.fill(x + 455, y + 258, x + 478, y + 280, PANEL_2);
+        g.drawString(font, "+", x + 463, y + 265, TEXT, false);
+    }
+
+    private void drawSmallToggle(GuiGraphics g, int x, int y, String title, boolean enabled, int mx, int my, int id) {
+        g.fill(x, y, x + 156, y + 30, PANEL);
+        g.drawString(font, title, x + 8, y + 10, TEXT, false);
+        g.fill(x + 125, y + 8, x + 148, y + 22, enabled ? accent() : 0xFF3B4658);
+        g.fill(x + (enabled ? 138 : 127), y + 10, x + (enabled ? 146 : 135), y + 20, 0xFFFFFFFF);
+    }
+
     private void drawModules(GuiGraphics g, int x, int y, int mx, int my) {
         drawToggle(g, x + 164, y + 68, "HUD", "FPS, coordinates, health and hunger", NovaConfig.hud, mx, my, 0);
         drawToggle(g, x + 164, y + 119, "Sprint", "Auto-sprint while moving forward", NovaConfig.sprint, mx, my, 1);
         drawToggle(g, x + 164, y + 170, "Fullbright", "Set gamma to maximum while enabled", NovaConfig.fullbright, mx, my, 2);
-        g.drawString(font, "Click a card to toggle its module", x + 164, y + 238, MUTED, false);
+        g.drawString(font, "Combat tab includes player and mob ESP options", x + 164, y + 238, MUTED, false);
     }
 
     private void drawToggle(GuiGraphics g, int x, int y, String title, String desc, boolean enabled, int mx, int my, int id) {
@@ -197,12 +222,12 @@ public final class NovaScreen extends Screen {
         if (inside(mouseX, mouseY, x, y, 520, 42)) {
             dragging = true; dragX = (int)mouseX - panelX; dragY = (int)mouseY - panelY; return true;
         }
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 5; i++) {
             if (inside(mouseX, mouseY, x + 10, y + 60 + i * 31, 122, 31)) {
                 tab = Tab.values()[i]; return true;
             }
         }
-        if (tab == Tab.MODULES) {
+        if (tab == Tab.COMBAT) {\n            if (inside(mouseX, mouseY, x + 164, y + 62, 326, 42)) NovaConfig.esp = !NovaConfig.esp;\n            if (inside(mouseX, mouseY, x + 164, y + 112, 156, 30)) NovaConfig.espPlayers = !NovaConfig.espPlayers;\n            if (inside(mouseX, mouseY, x + 330, y + 112, 156, 30)) NovaConfig.espMobs = !NovaConfig.espMobs;\n            if (inside(mouseX, mouseY, x + 164, y + 151, 156, 30)) NovaConfig.esp2d = !NovaConfig.esp2d;\n            if (inside(mouseX, mouseY, x + 330, y + 151, 156, 30)) NovaConfig.esp3d = !NovaConfig.esp3d;\n            if (inside(mouseX, mouseY, x + 164, y + 190, 156, 30)) NovaConfig.espGlow = !NovaConfig.espGlow;\n            if (inside(mouseX, mouseY, x + 330, y + 190, 156, 30)) NovaConfig.espNames = !NovaConfig.espNames;\n            if (inside(mouseX, mouseY, x + 164, y + 229, 156, 30)) NovaConfig.espHealth = !NovaConfig.espHealth;\n            if (inside(mouseX, mouseY, x + 425, y + 258, 23, 22)) NovaConfig.espRange = Math.max(8, NovaConfig.espRange - 8);\n            if (inside(mouseX, mouseY, x + 455, y + 258, 23, 22)) NovaConfig.espRange = Math.min(128, NovaConfig.espRange + 8);\n            NovaConfig.save();\n        } else if (tab == Tab.MODULES) {
             if (inside(mouseX, mouseY, x + 164, y + 68, 326, 42)) NovaConfig.hud = !NovaConfig.hud;
             if (inside(mouseX, mouseY, x + 164, y + 119, 326, 42)) NovaConfig.sprint = !NovaConfig.sprint;
             if (inside(mouseX, mouseY, x + 164, y + 170, 326, 42)) NovaConfig.fullbright = !NovaConfig.fullbright;
@@ -236,7 +261,7 @@ public final class NovaScreen extends Screen {
             if (inside(mouseX, mouseY, x + 326, y + 145, 164, 32)) {
                 NovaConfig.accent = 0xFF3296FF; NovaConfig.preset = "Blue";
                 NovaConfig.animations = true; NovaConfig.particles = true; NovaConfig.blur = false;
-                NovaConfig.animationSpeed = 1f; NovaConfig.hud = true; NovaConfig.sprint = false; NovaConfig.fullbright = false;
+                NovaConfig.animationSpeed = 1f; NovaConfig.hud = true; NovaConfig.sprint = false; NovaConfig.fullbright = false;\n                NovaConfig.esp = false; NovaConfig.espPlayers = true; NovaConfig.espMobs = true; NovaConfig.esp2d = true; NovaConfig.esp3d = false; NovaConfig.espGlow = true; NovaConfig.espNames = true; NovaConfig.espHealth = true; NovaConfig.espRange = 64;
                 NovaConfig.save();
             }
         }
