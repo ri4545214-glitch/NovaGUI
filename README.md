@@ -62,3 +62,8 @@ The Combat tab includes configurable entity ESP (players/mobs, 2D/3D outlines, g
 - **Mace Aim** — adjusts aim above the target while a mace is held.
 
 These options are disabled by default. Use only in single-player, private testing, or servers where combat automation is allowed; public servers may prohibit it.
+
+
+## Multiplayer fair-play protection
+
+NovaGUI automatically disables entity ESP, aimbot, auto mace, shield breaker, mace aim, auto sprint and fullbright when connected to a multiplayer server. These settings are saved as disabled so they do not silently reactivate later. Cosmetic UI and informational HUD options remain available. This safeguard is intended to reduce rule violations; it cannot guarantee that a server will permit every client mod or prevent bans. Always check the server's published rules and use only approved mods.
