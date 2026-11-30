@@ -21,6 +21,7 @@ public final class NovaESP {
 
     private static void render(WorldRenderContext context) {
         Minecraft mc = Minecraft.getInstance();
+        if (NovaSafety.isMultiplayer(mc)) return;
         if (!NovaConfig.esp || mc.player == null || mc.level == null
                 || context.matrices() == null || context.consumers() == null) return;
 
